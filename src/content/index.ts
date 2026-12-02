@@ -34,4 +34,13 @@ export function imageUrl(filename: string): string {
   return "/images/words/" + filename;
 }
 
-export const demoWords: Word[] = words.filter((word) => word.mnemonics.length >= 2).slice(0, 3);
+/**
+ * Слова для демо-тренажёра «Попробуйте на трёх словах».
+ * Выбраны самые яркие связки: хомяк с молотком, танцующий брейк мозг
+ * и парикмахеры, бреющие торт.
+ */
+const DEMO_WORD_IDS = [26, 170, 319];
+
+export const demoWords: Word[] = DEMO_WORD_IDS.map((id) => wordById.get(id)).filter(
+  (word): word is Word => Boolean(word)
+);
