@@ -6,6 +6,7 @@
  * собственную навигацию.
  */
 
+import Image from "next/image";
 import Link from "next/link";
 
 import { buttonVariants } from "@/components/ui/button";
@@ -24,12 +25,24 @@ export function SiteHeader() {
       <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <Link
           href="/"
-          className="font-serif text-xl font-semibold tracking-tight text-ink"
+          className="flex items-center gap-3"
           aria-label={`${brand.name} — на главную`}
         >
-          <span className="block">{brand.name}</span>
-          <span className="block text-[10px] font-normal uppercase tracking-[0.14em] text-muted">
-            {brand.slogan}
+          <Image
+            src="/brand/logo.png"
+            alt=""
+            width={40}
+            height={36}
+            priority
+            className="rounded-lg"
+          />
+          <span>
+            <span className="block font-serif text-xl font-semibold tracking-tight text-ink">
+              {brand.name}
+            </span>
+            <span className="block text-[10px] font-normal uppercase tracking-[0.14em] text-muted">
+              {brand.slogan}
+            </span>
           </span>
         </Link>
         <nav aria-label="Основная навигация" className="hidden items-center gap-1 md:flex">
