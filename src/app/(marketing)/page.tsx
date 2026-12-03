@@ -8,7 +8,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, BookOpen, Brain, Check, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, Check, Smartphone, Sparkles } from "lucide-react";
 
 import { Accordion, AccordionItem } from "@/components/ui/accordion";
 import { Badge } from "@/components/ui/badge";
@@ -52,7 +52,7 @@ const methods = [
   {
     icon: Brain,
     title: "Созвучие",
-    text: "Английское слово цепляется за знакомое русское слово: bright — «Брат».",
+    text: "Английское слово цепляется за знакомое русское слово: success — «саксофон».",
   },
   {
     icon: Sparkles,
@@ -67,8 +67,9 @@ const methods = [
 ];
 
 export default function HomePage() {
-  const featured = getWord(1) ?? content.words[0];
-  const featuredMnemonic = primaryMnemonic(featured);
+  const featured = getWord(1215) ?? content.words[0];
+  const featuredMnemonic =
+    featured.mnemonics.find((m) => m.cueWord === "Саксофон") ?? primaryMnemonic(featured);
   const exampleWord = getWord(3) ?? content.words[2];
   const exampleMnemonic = exampleWord.mnemonics.find((m) => m.cueWord === "Дети") ?? exampleWord.mnemonics[0];
   const totalMnemonics = content.words.reduce((sum, word) => sum + word.mnemonics.length, 0);
@@ -193,8 +194,8 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Пример</p>
             <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">Не перевод, а крючок</h2>
             <p className="text-base leading-relaxed text-muted">
-              Слово <strong className="text-ink">bright</strong> звучит как «брат». На картинке брат
-              светится, как лампа. Значение «яркий» появляется из действия, а не из подписи.
+              Слово <strong className="text-ink">success</strong> звучит как «саксофон». На картинке
+              успех саксофона: соседи аплодируют. Значение «успех» появляется из сцены, а не из подписи.
             </p>
             <div className="rounded-2xl border border-line bg-surface p-5">
               <p className="font-serif text-2xl font-semibold text-ink">{exampleWord.lemma}</p>
@@ -229,7 +230,7 @@ export default function HomePage() {
         <div className="mx-auto grid w-full max-w-6xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="space-y-3">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Наука</p>
-            <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">Что здесь действительно проверено</h2>
+            <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">Методы с доказанной эффективностью</h2>
           </div>
           <div className="space-y-4 text-base leading-relaxed text-muted">
             <p>
@@ -272,6 +273,58 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section id="app" className="border-b border-line">
+        <div className="mx-auto grid w-full max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.05fr_0.95fr]">
+          <div className="space-y-5">
+            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-primary">
+              <Smartphone className="size-4" aria-hidden="true" />
+              Мобильное приложение
+            </p>
+            <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">
+              Занимайтесь полностью без интернета
+            </h2>
+            <p className="text-base leading-relaxed text-muted">
+              В приложении доступны те же слова, ассоциации и FSRS-повторения. Словарь и прогресс
+              хранятся на устройстве, поэтому заниматься можно в метро, самолёте или на даче.
+              Без регистрации прогресс остаётся на этом устройстве; с VIP — синхронизируется
+              между устройствами.
+            </p>
+            <ul className="space-y-2 text-sm leading-relaxed text-muted">
+              {[
+                "Полноценные занятия и повторения офлайн",
+                "Без регистрации прогресс сохраняется на устройстве",
+                "С активным VIP — синхронизация между устройствами",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2">
+                  <Check className="mt-0.5 size-4 shrink-0 text-success" aria-hidden="true" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-wrap gap-3">
+              <Link href="/app" className={buttonVariants({ size: "lg" })}>
+                О приложении <ArrowRight className="size-4" aria-hidden="true" />
+              </Link>
+              <Link href="/gold" className={buttonVariants({ variant: "secondary", size: "lg" })}>
+                Пример ассоциации gold
+              </Link>
+            </div>
+          </div>
+          <div className="mx-auto w-full max-w-[320px]">
+            <div className="overflow-hidden rounded-[2.2rem] border border-line bg-surface p-2 shadow-sm">
+              <Image
+                src="/app/today.png"
+                alt="Экран «Сегодня» в мобильном приложении Мнемослов"
+                width={1206}
+                height={2454}
+                sizes="(max-width: 1024px) 80vw, 320px"
+                className="h-auto w-full rounded-[1.7rem]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section id="pricing" className="border-b border-line">
         <div className="mx-auto w-full max-w-6xl px-5 py-16 sm:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
@@ -302,10 +355,6 @@ export default function HomePage() {
               </Card>
             ))}
           </div>
-          <p className="mt-4 text-xs text-muted">
-            Цены указаны для примера. Перед публикацией их нужно синхронизировать с офертой и
-            настройками ЮKassa.
-          </p>
         </div>
       </section>
 

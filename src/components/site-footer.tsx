@@ -10,6 +10,7 @@ const product = [
   { href: "/method", label: "Метод" },
   { href: "/science", label: "Наука" },
   { href: "/demo", label: "Демо" },
+  { href: "/app", label: "Приложение" },
   { href: "/pricing", label: "Тарифы" },
 ];
 

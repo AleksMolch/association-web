@@ -22,14 +22,15 @@ export const metadata: Metadata = {
 };
 
 export default function MethodPage() {
-  const bright = getWord(1);
+  const success = getWord(1215);
   const dirty = getWord(3);
   const examples = [
-    bright
+    success
       ? {
-          word: bright,
-          mnemonic: bright.mnemonics.find((m) => m.cueWord === "Брат") ?? bright.mnemonics[0],
-          note: "Созвучие bright — «брат». Брат светится, как лампа: значение «яркий» считывается из действия.",
+          word: success,
+          mnemonic:
+            success.mnemonics.find((m) => m.cueWord === "Саксофон") ?? success.mnemonics[0],
+          note: "Созвучие success — «саксофон». Успех саксофона пришёл, когда даже соседи начали аплодировать.",
         }
       : null,
     dirty
@@ -112,6 +113,9 @@ export default function MethodPage() {
         </Link>
         <Link href="/science" className={buttonVariants({ variant: "secondary", size: "lg" })}>
           Что говорит наука
+        </Link>
+        <Link href="/gold" className={buttonVariants({ variant: "ghost", size: "lg" })}>
+          Пример ассоциации gold
         </Link>
       </div>
     </div>
