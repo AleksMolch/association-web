@@ -316,7 +316,7 @@ export default function HomePage() {
           <div className="mx-auto w-full max-w-[320px]">
             <div className="overflow-hidden rounded-[2.2rem] border border-line bg-surface p-2 shadow-sm">
               <Image
-                src="/app/today.png"
+                src="/app/today-v2.png"
                 alt="Экран «Сегодня» в мобильном приложении Мнемослов"
                 width={1206}
                 height={2454}

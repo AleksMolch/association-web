@@ -45,7 +45,7 @@ const features = [
 ];
 
 const screens = [
-  { src: "/app/today.png", title: "Сегодня", text: "План, серия и очередь повторений." },
+  { src: "/app/today-v2.png", title: "Сегодня", text: "План, серия и очередь повторений." },
   { src: "/app/words.png", title: "Слова", text: "Поиск, фильтры и статус каждой карточки." },
   { src: "/app/progress.png", title: "Прогресс", text: "Серия, этапы изучения и повторения за неделю." },
   { src: "/app/settings.png", title: "Настройки", text: "Цель, подсказки, TTS и напоминания." },
