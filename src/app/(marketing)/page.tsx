@@ -69,9 +69,7 @@ const methods = [
 export default function HomePage() {
   const featured = getWord(1215) ?? content.words[0];
   const featuredMnemonic =
-    featured.mnemonics.find((m) => m.cueWord === "Саксофон") ?? primaryMnemonic(featured);
-  const exampleWord = getWord(3) ?? content.words[2];
-  const exampleMnemonic = exampleWord.mnemonics.find((m) => m.cueWord === "Дети") ?? exampleWord.mnemonics[0];
+    featured.mnemonics.find((m) => m.id === "1215-2") ?? primaryMnemonic(featured);
   const totalMnemonics = content.words.reduce((sum, word) => sum + word.mnemonics.length, 0);
 
   const jsonLd = {
@@ -152,8 +150,10 @@ export default function HomePage() {
                 <span className="text-sm text-muted">{featured.ipa}</span>
                 <span className="text-sm text-muted">{featured.meanings[0]}</span>
               </div>
-              <Badge variant="coral">Ключ: {featuredMnemonic.cueWord}</Badge>
-              <p className="text-sm leading-relaxed text-ink">{featuredMnemonic.sceneText}</p>
+              <p className="text-sm leading-relaxed text-ink">
+                <span className="font-semibold">{featuredMnemonic.cueWord}</span> —{" "}
+                {featuredMnemonic.sceneText}
+              </p>
             </div>
           </Card>
         </div>
@@ -198,31 +198,34 @@ export default function HomePage() {
               успех саксофона: соседи аплодируют. Значение «успех» появляется из сцены, а не из подписи.
             </p>
             <div className="rounded-2xl border border-line bg-surface p-5">
-              <p className="font-serif text-2xl font-semibold text-ink">{exampleWord.lemma}</p>
-              <p className="text-sm text-muted">{exampleWord.meanings[0]} · ключ «{exampleMnemonic.cueWord}»</p>
+              <p className="font-serif text-2xl font-semibold text-ink">{featured.lemma}</p>
+              <p className="text-sm text-muted">
+                {featured.meanings[0]} · ключ «{featuredMnemonic.cueWord}»
+              </p>
               <Separator className="my-3" />
-              <p className="text-sm leading-relaxed text-ink">{exampleMnemonic.sceneText}</p>
+              <p className="text-sm leading-relaxed text-ink">
+                <span className="font-semibold">{featuredMnemonic.cueWord}</span> —{" "}
+                {featuredMnemonic.sceneText}
+              </p>
             </div>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
-            {[featuredMnemonic, exampleMnemonic].map((mnemonic, index) => (
-              <Card key={mnemonic.id} className="overflow-hidden p-0">
-                <div className="relative aspect-[4/3] bg-paper">
-                  <Image
-                    src={imageUrl(mnemonic.image)}
-                    alt={`Ассоциация: ${mnemonic.sceneText}`}
-                    fill
-                    sizes="(max-width: 640px) 100vw, 280px"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="space-y-1 p-4">
-                  <Badge variant={index === 0 ? "coral" : "primary"}>Ключ: {mnemonic.cueWord}</Badge>
-                  <p className="text-sm leading-relaxed text-ink">{mnemonic.sceneText}</p>
-                </div>
-              </Card>
-            ))}
-          </div>
+          <Card className="overflow-hidden p-0">
+            <div className="relative aspect-[4/3] bg-paper">
+              <Image
+                src={imageUrl(featuredMnemonic.image)}
+                alt={`Ассоциация к слову ${featured.lemma}: ${featuredMnemonic.sceneText}`}
+                fill
+                sizes="(max-width: 1024px) 100vw, 560px"
+                className="object-cover"
+              />
+            </div>
+            <div className="space-y-1 p-4">
+              <p className="text-sm leading-relaxed text-ink">
+                <span className="font-semibold">{featuredMnemonic.cueWord}</span> —{" "}
+                {featuredMnemonic.sceneText}
+              </p>
+            </div>
+          </Card>
         </div>
       </section>
 
