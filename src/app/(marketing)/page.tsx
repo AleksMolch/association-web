@@ -66,10 +66,26 @@ const methods = [
   },
 ];
 
+/** Убирает повтор ключевого слова в начале описания сцены. */
+function withoutLeadingCue(cueWord: string, sceneText: string): string {
+  const cue = cueWord.trim();
+  const scene = sceneText.trim();
+
+  if (!cue) return scene;
+  if (scene.toLowerCase().startsWith(cue.toLowerCase() + " ")) {
+    return scene.slice(cue.length).trim();
+  }
+
+  return scene;
+}
+
 export default function HomePage() {
   const featured = getWord(1215) ?? content.words[0];
   const featuredMnemonic =
     featured.mnemonics.find((m) => m.id === "1215-2") ?? primaryMnemonic(featured);
+  const exampleWord = getWord(3) ?? content.words[2];
+  const exampleMnemonic =
+    exampleWord.mnemonics.find((m) => m.cueWord === "Дети") ?? exampleWord.mnemonics[0];
   const totalMnemonics = content.words.reduce((sum, word) => sum + word.mnemonics.length, 0);
 
   const jsonLd = {
@@ -194,26 +210,26 @@ export default function HomePage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Пример</p>
             <h2 className="font-serif text-3xl font-semibold text-ink sm:text-4xl">Не перевод, а крючок</h2>
             <p className="text-base leading-relaxed text-muted">
-              Слово <strong className="text-ink">success</strong> звучит как «саксофон». На картинке
-              успех саксофона: соседи аплодируют. Значение «успех» появляется из сцены, а не из подписи.
+              Слово <strong className="text-ink">dirty</strong> звучит как «дети». На картинке
+              дети вылезают из грязной лужи. Значение «грязный» показано буквально, без подписи.
             </p>
             <div className="rounded-2xl border border-line bg-surface p-5">
-              <p className="font-serif text-2xl font-semibold text-ink">{featured.lemma}</p>
+              <p className="font-serif text-2xl font-semibold text-ink">{exampleWord.lemma}</p>
               <p className="text-sm text-muted">
-                {featured.meanings[0]} · ключ «{featuredMnemonic.cueWord}»
+                {exampleWord.meanings[0]} · ключ «{exampleMnemonic.cueWord}»
               </p>
               <Separator className="my-3" />
               <p className="text-sm leading-relaxed text-ink">
-                <span className="font-semibold">{featuredMnemonic.cueWord}</span> —{" "}
-                {featuredMnemonic.sceneText}
+                <span className="font-semibold">{exampleMnemonic.cueWord}</span> —{" "}
+                {withoutLeadingCue(exampleMnemonic.cueWord, exampleMnemonic.sceneText)}
               </p>
             </div>
           </div>
           <Card className="overflow-hidden p-0">
             <div className="relative aspect-[4/3] bg-paper">
               <Image
-                src={imageUrl(featuredMnemonic.image)}
-                alt={`Ассоциация к слову ${featured.lemma}: ${featuredMnemonic.sceneText}`}
+                src={imageUrl(exampleMnemonic.image)}
+                alt={`Ассоциация к слову ${exampleWord.lemma}: ${exampleMnemonic.sceneText}`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 560px"
                 className="object-cover"
@@ -221,8 +237,8 @@ export default function HomePage() {
             </div>
             <div className="space-y-1 p-4">
               <p className="text-sm leading-relaxed text-ink">
-                <span className="font-semibold">{featuredMnemonic.cueWord}</span> —{" "}
-                {featuredMnemonic.sceneText}
+                <span className="font-semibold">{exampleMnemonic.cueWord}</span> —{" "}
+                {withoutLeadingCue(exampleMnemonic.cueWord, exampleMnemonic.sceneText)}
               </p>
             </div>
           </Card>
